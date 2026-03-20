@@ -1,6 +1,8 @@
 document.addEventListener('DOMContentLoaded', () => {
     const generateBtn = document.getElementById('generate-btn');
+    const themeToggleBtn = document.getElementById('theme-toggle-btn');
     const numbersContainer = document.querySelector('.lotto-numbers');
+    const body = document.body;
 
     function generateNumbers() {
         numbersContainer.innerHTML = ''; // Clear previous numbers
@@ -20,7 +22,12 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    function toggleTheme() {
+        body.classList.toggle('dark-mode');
+    }
+
     generateBtn.addEventListener('click', generateNumbers);
+    themeToggleBtn.addEventListener('click', toggleTheme);
 
     // Generate numbers on initial load
     generateNumbers();
